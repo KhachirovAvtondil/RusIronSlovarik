@@ -18,24 +18,10 @@ namespace RusIronSlovarik
         public FormDictionery()
         {
             InitializeComponent();
-            SubscribeToEvents();
-            UpdateDictionaryView();
+            
+            
         }
-        private void SubscribeToEvents()
-        {
-            textBoxRussianword.Enter += (s, e) => lastFocusedTextBox = textBoxRussianword;
-            textBoxIronWord.Enter += (s, e) => lastFocusedTextBox = textBoxIronWord;
-            textBoxSearch.Enter += (s, e) => lastFocusedTextBox = textBoxSearch;
-
-            buttonAdd.Click += ButtonAddAe_Click;
-            buttonAdd.Click += ButtonAdd_Click;
-            buttonDelete.Click += ButtonDelete_Click;
-            textBoxSearch.TextChanged += TextBoxSearch_TextChanged;
-
-            menuSortAsc.Click += MenuSortAsc_Click;
-            menuSortDesc.Click += MenuSortDesc_Click;
-            menuAbout.Click += MenuAbout_Click;
-        }
+       
 
         private void textBoxSearch_TextChanged(object sender, EventArgs e)
         {
@@ -45,6 +31,27 @@ namespace RusIronSlovarik
         private void FormDictionery_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void buttonAddӕ_Click(object sender, EventArgs e)
+        {
+            TextBox target = textBoxRussianword;
+
+            if (this.ActiveControl == textBoxRussianword)
+                target = textBoxRussianword;
+            else if (this.ActiveControl == textBoxSearch)
+                target = textBoxSearch;
+
+            int pos = target.SelectionStart;
+            target.Text = target.Text.Insert(pos, "ӕ");
+            target.Focus();
+            target.SelectionStart = pos + 1;
+        }
+
+        private void buttonAdd_Click(object sender, EventArgs e)
+        {
+          
+            
         }
     }
 }

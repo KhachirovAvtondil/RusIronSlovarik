@@ -104,6 +104,7 @@
             this.buttonAdd.TabIndex = 3;
             this.buttonAdd.Text = "Добавить";
             this.buttonAdd.UseVisualStyleBackColor = true;
+            this.buttonAdd.Click += new System.EventHandler(this.buttonAdd_Click);
             // 
             // textBoxSearch
             // 
@@ -176,6 +177,7 @@
             this.buttonAddӕ.TabIndex = 11;
             this.buttonAddӕ.Text = "ӕ";
             this.buttonAddӕ.UseVisualStyleBackColor = true;
+            this.buttonAddӕ.Click += new System.EventHandler(this.buttonAddӕ_Click);
             // 
             // label3
             // 
